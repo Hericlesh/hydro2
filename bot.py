@@ -50,14 +50,13 @@ client = AzureOpenAI(
 _executor = ThreadPoolExecutor(max_workers=10)
 
 # Configuração do Bot Framework com User-Assigned Managed Identity
-bot_config = {
-    "MicrosoftAppType": "UserAssignedMSI",
-    "MicrosoftAppId": os.getenv("MicrosoftAppId", "529411f3-df0d-4a41-baf6-b3f05857f280"),
-    "MicrosoftAppPassword": "",
-    "MicrosoftAppTenantId": os.getenv("MicrosoftAppTenantId", "7bf3c791-82b6-4bcc-98b5-cb86a82f8c9b"),
-}
+class BotConfig:
+    APP_TYPE = os.getenv("MicrosoftAppType", "UserAssignedMSI")
+    APP_ID = os.getenv("MicrosoftAppId", "529411f3-df0d-4a41-baf6-b3f05857f280")
+    APP_PASSWORD = os.getenv("MicrosoftAppPassword", "")
+    APP_TENANTID = os.getenv("MicrosoftAppTenantId", "7bf3c791-82b6-4bcc-98b5-cb86a82f8c9b")
 
-auth = ConfigurationBotFrameworkAuthentication(bot_config)
+auth = ConfigurationBotFrameworkAuthentication(BotConfig)
 adapter = CloudAdapter(auth)
 
 # Handler de erros para o adapter
