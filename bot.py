@@ -8,7 +8,8 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 from openai import AzureOpenAI
-from botbuilder.core import CloudAdapterBase, ConfigurationBotFrameworkAuthentication, TurnContext
+from botbuilder.core import TurnContext
+from botbuilder.integration.aiohttp import CloudAdapter, ConfigurationBotFrameworkAuthentication
 from botbuilder.schema import Activity, DeliveryModes
 from aiohttp import web
 import aiohttp_cors
@@ -57,7 +58,7 @@ bot_config = {
 }
 
 auth = ConfigurationBotFrameworkAuthentication(bot_config)
-adapter = CloudAdapterBase(auth)
+adapter = CloudAdapter(auth)
 
 # Handler de erros para o adapter
 async def on_error(context: TurnContext, error: Exception):
