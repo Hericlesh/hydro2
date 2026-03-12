@@ -1,0 +1,9 @@
+openai==1.55.3                 
+botbuilder-core==4.16.2
+botbuilder-schema==4.16.2    
+aiohttp==3.10.5
+aiohttp-cors==0.7.0
+azure-storage-blob==12.26.0
+azure-search-documents==11.5.2
+azure-core==1.32.0
+azure-identity==1.19.0
